@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel 数据分析 · 16P 精读复习手册</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --ink:#1a1d23;
+    --ink-2:#4b5563;
+    --ink-3:#8b93a1;
+    --line:#e6e8ec;
+    --brand:#1d4ed8;
+    --brand-soft:#eef3ff;
+    --teal:#0f766e;
+    --teal-soft:#e8f5f2;
+    --amber:#b45309;
+    --amber-soft:#fff7e6;
+    --rose:#b91c1c;
+    --rose-soft:#fdecec;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand);text-decoration:none}
+  code,.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:.88em}
+  code{background:#f1f3f6;border:1px solid #e3e6eb;border-radius:5px;padding:1px 5px;color:#243b53;white-space:nowrap}
+
+  /* ---------- layout ---------- */
+  .app{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1440px;margin:0 auto}
+  .sidebar{
+    position:sticky;top:0;height:100vh;padding:28px 20px 24px;border-right:1px solid var(--line);
+    background:linear-gradient(180deg,#fbfcfe,#f6f7f9);display:flex;flex-direction:column;gap:18px;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#1d4ed8,#0f766e);color:#fff;display:grid;place-items:center;
+    font-weight:700;font-size:13px;letter-spacing:.5px;
+  }
+  .brand h1{font-size:14.5px;line-height:1.35;margin:0;font-weight:650}
+  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--ink-3)}
+
+  .progress-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--ink-2);margin-bottom:8px}
+  .progress-top b{font-size:15px;color:var(--ink)}
+  .bar{height:7px;border-radius:99px;background:#eceef2;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1d4ed8,#0f766e);transition:width .3s ease}
+  .reset{margin-top:9px;background:none;border:0;padding:0;font-size:11.5px;color:var(--ink-3);cursor:pointer;text-decoration:underline}
+  .reset:hover{color:var(--rose)}
+
+  .nav{display:flex;flex-direction:column;gap:2px;overflow:auto;flex:1;margin:0 -6px;padding:0 6px}
+  .nav a{
+    display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;color:var(--ink-2);
+    font-size:13px;line-height:1.4;border-left:2px solid transparent;
+  }
+  .nav a span{font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .nav a:hover{background:#eef1f6;color:var(--ink)}
+  .nav a.active{background:var(--brand-soft);color:var(--brand);border-left-color:var(--brand)}
+  .nav a.active span{color:var(--brand)}
+
+  .side-note{font-size:11px;color:var(--ink-3);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+
+  main{padding:0 0 60px;min-width:0}
+  .wrap{max-width:940px;margin:0 auto;padding:0 40px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 26px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--teal);background:var(--teal-soft);
+    border:1px solid #cdeae4;padding:4px 11px;border-radius:99px;font-weight:600;letter-spacing:.2px}
+  .hero h2{font-size:37px;line-height:1.22;letter-spacing:-.5px;margin:16px 0 10px;font-weight:750}
+  .hero h2 em{font-style:normal;background:linear-gradient(180deg,transparent 62%,#ffe9a8 62%)}
+  .lede{font-size:16px;color:var(--ink-2);max-width:640px;margin:0 0 22px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.3px}
+  .stat span{font-size:11.5px;color:var(--ink-3)}
+  .note{display:flex;gap:10px;background:#fff;border:1px dashed #d8dde6;border-radius:12px;padding:13px 15px;margin-top:22px;font-size:12.5px;color:var(--ink-2)}
+  .note i{font-style:normal;font-size:15px}
+
+  /* ---------- section ---------- */
+  section{padding:34px 0 6px;scroll-margin-top:24px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
+  .sec-head h2{font-size:22px;margin:0;letter-spacing:-.3px;font-weight:700}
+  .sec-head h2 small{font-size:12px;color:var(--ink-3);font-weight:500;margin-left:8px;letter-spacing:0}
+  .sec-head .meta{font-size:12px;color:var(--ink-3);white-space:nowrap}
+  .sec-intro{color:var(--ink-2);font-size:14px;margin:14px 0 22px;max-width:760px}
+
+  /* ---------- lesson card ---------- */
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:0 0 16px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .lesson::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+  .lesson[data-tag="必看"]::before{background:var(--brand)}
+  .lesson[data-tag="速览"]::before{background:var(--teal)}
+  .lesson[data-tag="可跳"]::before{background:#c3c9d4}
+  .lesson-head{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:12px}
+  .pnum{font-family:Consolas,monospace;font-size:11.5px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 7px;letter-spacing:.4px}
+  .lesson h3{font-size:16px;margin:0;font-weight:650;flex:1 1 320px;line-height:1.45}
+  .dur{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .tag{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+  .tag-must{background:var(--brand-soft);color:var(--brand)}
+  .tag-skim{background:var(--teal-soft);color:var(--teal)}
+  .tag-skip{background:#f0f1f4;color:#6b7280}
+  .done{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3);cursor:pointer;user-select:none}
+  .done input{accent-color:var(--teal);width:14px;height:14px;cursor:pointer}
+  .done input:checked + span{color:var(--teal);text-decoration:line-through;text-decoration-thickness:1px}
+  .lesson:has(input:checked){background:#fbfdfc;border-color:#d9ece7}
+
+  .lesson-body{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+  .lesson-body h4{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px;font-weight:700}
+  .lesson-body ul{margin:0;padding-left:17px}
+  .lesson-body li{margin:0 0 5px;font-size:13.5px;color:var(--ink-2)}
+  .lesson-body li b{color:var(--ink);font-weight:600}
+  ul.skip li{color:#7c8595;font-size:13px}
+  ul.skip li::marker{color:#c3c9d4}
+
+  .pitfall{margin-top:12px;background:var(--amber-soft);border:1px solid #f3dfb6;border-radius:9px;padding:9px 12px;font-size:12.5px;color:#7c4a03;line-height:1.65}
+  .pitfall b{color:#8a3f00}
+  .try{margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-2)}
+  .try b{color:var(--teal);font-weight:600}
+
+  /* ---------- routes ---------- */
+  .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .route{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .route h3{margin:0 0 4px;font-size:15px}
+  .route .time{font-size:11.5px;color:var(--brand);font-weight:600;letter-spacing:.2px}
+  .route p{font-size:12.5px;color:var(--ink-2);margin:8px 0 12px;flex:1}
+  .route ol{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2)}
+  .route ol li{margin-bottom:3px}
+
+  /* ---------- appendix ---------- */
+  .table-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:0 0 22px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th{background:#f9fafb;text-align:left;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3);
+    padding:9px 14px;border-bottom:1px solid var(--line);font-weight:700;white-space:nowrap}
+  td{padding:9px 14px;border-bottom:1px solid #f1f3f6;vertical-align:top;color:var(--ink-2)}
+  tr:last-child td{border-bottom:0}
+  tr:hover td{background:#fcfdff}
+  td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+  td code{font-size:12px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .callout{background:var(--rose-soft);border:1px solid #f6d5d5;border-radius:12px;padding:15px 18px;font-size:13px;color:#7f1d1d}
+  .callout h3{margin:0 0 7px;font-size:14px;color:#991b1b}
+  .callout ol{margin:0;padding-left:18px}
+  .callout li{margin-bottom:5px}
+
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .chip{font-size:11.5px;padding:3px 10px;border-radius:99px;background:#eef1f6;color:var(--ink-2)}
+  .chip b{color:var(--ink);font-weight:600}
+
+  .quiz{display:flex;flex-direction:column;gap:8px}
+  .quiz details{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+  .quiz summary{cursor:pointer;list-style:none;padding:12px 40px 12px 16px;font-size:13.5px;font-weight:600;color:var(--ink);position:relative}
+  .quiz summary::-webkit-details-marker{display:none}
+  .quiz summary::after{content:"+";position:absolute;right:16px;top:10px;color:var(--ink-3);font-weight:400;font-size:17px;line-height:1.4}
+  .quiz details[open]{border-color:#cfdcf7;background:#fcfdff}
+  .quiz details[open] summary::after{content:"−";color:var(--brand)}
+  .quiz .ans{padding:0 16px 13px;font-size:13px;color:var(--ink-2);line-height:1.72}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:22px;font-size:11.5px;color:var(--ink-3);line-height:1.8}
+
+  @media (max-width:1080px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 20px}
+    .nav{flex-direction:row;flex-wrap:wrap;flex:0 0 100%;overflow:visible}
+    .nav a{border-left:0;border-bottom:2px solid transparent;border-radius:6px}
+    .nav a.active{border-left:0;border-bottom-color:var(--brand)}
+    .side-note{display:none}
+    .progress-box{flex:0 0 220px}
+    .wrap{padding:0 22px}
+    .hero{padding:34px 0 18px}
+    .hero h2{font-size:29px}
+  }
+  @media (max-width:720px){
+    .stats{grid-template-columns:1fr 1fr}
+    .lesson-body{grid-template-columns:1fr;gap:16px}
+    .routes,.grid2{grid-template-columns:1fr}
+    .done{margin-left:0}
+  }
+  @media print{
+    @page{size:A4;margin:13mm 12mm}
+    html,body{background:#fff;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sidebar,.done,.note{display:none}
+    .app{display:block;max-width:none}
+    .wrap{max-width:none;padding:0}
+    main{padding-bottom:0}
+    .hero{padding:0 0 8px}
+    .hero h2{font-size:25px;margin:10px 0 6px}
+    .lede{font-size:12.5px}
+    .kicker{font-size:10px}
+    .stats{gap:6px;margin-top:12px}
+    .stat{padding:8px 10px}
+    .stat b{font-size:16px}
+    section{padding:16px 0 0}
+    .sec-head{padding-bottom:6px;margin-bottom:6px}
+    .sec-head h2{font-size:17px}
+    .sec-head .meta{font-size:10px}
+    .sec-intro{font-size:12px;margin:8px 0 12px}
+    .lesson{padding:12px 14px;margin-bottom:9px;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+    .lesson h3{font-size:13.5px}
+    .lesson-body{gap:16px}
+    .lesson-body h4{font-size:9px;margin-bottom:4px}
+    .lesson-body li{font-size:11.5px;margin-bottom:3px}
+    ul.skip li{font-size:11px}
+    .pitfall{font-size:11px;padding:7px 9px;margin-top:8px}
+    .try{font-size:11px;margin-top:8px;padding-top:7px}
+    .routes{gap:8px}
+    .route{padding:10px;box-shadow:none;break-inside:avoid}
+    .route h3{font-size:12.5px}
+    .route p,.route ol{font-size:10.5px}
+    .table-card{box-shadow:none;break-inside:avoid}
+    table{font-size:10.5px}
+    th{padding:5px 8px;font-size:9px}
+    td{padding:5px 8px}
+    .callout{font-size:11px;padding:10px 12px;break-inside:avoid}
+    .callout h3{font-size:12px}
+    .quiz{gap:4px}
+    .quiz details{break-inside:avoid;box-shadow:none}
+    .quiz summary{padding:8px 10px;font-size:11.5px}
+    .quiz summary::after{display:none}
+    .quiz .ans{font-size:10.5px;padding:0 10px 8px}
+    footer{margin-top:16px;padding-top:10px;font-size:9.5px}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">XL</div>
+      <div>
+        <h1>Excel 精读复习手册</h1>
+        <p>Max极客菌 · 第02章 16P</p>
+      </div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-top"><span>复习进度</span><b><span id="pcount">0</span>/16</b></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <button class="reset" id="preset">重置进度</button>
+    </div>
+
+    <nav class="nav">
+      <a href="#plan"><span>◎</span>复习策略</a>
+      <a href="#ch1"><span>01</span>基本操作 · 4P</a>
+      <a href="#ch2"><span>02</span>公式函数 · 5P</a>
+      <a href="#ch3"><span>03</span>可视化 · 3P</a>
+      <a href="#ch4"><span>04</span>数据透视表 · 4P</a>
+      <a href="#quick"><span>⌘</span>快捷键速查</a>
+      <a href="#func"><span>ƒ</span>函数速查</a>
+      <a href="#chart"><span>▤</span>图表选择</a>
+      <a href="#pit"><span>!</span>十大坑</a>
+      <a href="#quiz"><span>?</span>自测 10 题</a>
+    </nav>
+
+    <div class="side-note">
+      依据 B 站 BV1ASoQBcESB 的分P标题与时长整理，结合数据分析场景补充知识点。不是视频逐字稿。
+    </div>
+  </aside>
+
+  <main>
+    <div class="wrap">
+
+      <header class="hero">
+        <span class="kicker">● 复习模式 · 跳过已会内容</span>
+        <h2>16 个分P、9 小时 48 分，<br>压成一份<em>可以随时查的手册</em></h2>
+        <p class="lede">你已经会大部分操作，缺的是细节和手感。所以这份手册不按视频顺序讲，而是按「你大概率会忘的点」重组：每个分P标了必看 / 速览 / 可跳，配易错点和 30 秒动手题。</p>
+
+        <div class="stats">
+          <div class="stat"><b>16P</b><span>第02章分P</span></div>
+          <div class="stat"><b>9h48m</b><span>章节总时长</span></div>
+          <div class="stat"><b>5h</b><span>建议实际投入</span></div>
+          <div class="stat"><b>76P</b><span>全课分P / 32.9h</span></div>
+        </div>
+
+        <div class="note">
+          <i>ⓘ</i>
+          <div>视频发布于 2026-04-25，35.4 万播放、2.66 万收藏。无 CC 字幕，靠听记笔记的话建议 1.25 倍速。<b>本页所有“讲解内容”是按标题还原的知识框架，不是课程原话</b>；标【补】的是我额外加、标题里没体现的内容。</div>
+        </div>
+      </header>
+
+      <!-- ================= PLAN ================= -->
+      <section id="plan">
+        <div class="sec-head">
+          <h2>三条复习路线<small>按你手上有多少时间选</small></h2>
+          <div class="meta">16P 全部标了复习价值</div>
+        </div>
+        <p class="sec-intro">不用按 P16→P31 线性看。下面三条路线是「从你的基础出发」重排的，核心原则：<b>函数和透视表必看，基本操作只挑细节，可视化扫一眼图表选型。</b></p>
+
+        <div class="routes">
+          <div class="route">
+            <span class="time">路线 A · 30 分钟</span>
+            <h3>考前急救</h3>
+            <p>只看最容易忘、且工作中立刻能用的三块。</p>
+            <ol>
+              <li>附录：快捷键表过一遍</li>
+              <li>P20 常用公式（2.0）</li>
+              <li>P24 查找引用（2.4）</li>
+              <li>P29 GETPIVOTDATA（4.1）</li>
+            </ol>
+          </div>
+          <div class="route">
+            <span class="time">路线 B · 2 小时</span>
+            <h3>高效复习（推荐）</h3>
+            <p>覆盖 80% 的实用细节，跳过纯演示部分。</p>
+            <ol>
+              <li>P18 数据处理（细节最多）</li>
+              <li>P20 + P22 公式与逻辑统计</li>
+              <li>P24 查找引用</li>
+              <li>P28 + P29 透视表与交互报表</li>
+              <li>P30 杜邦分析仪（看思路）</li>
+            </ol>
+          </div>
+          <div class="route">
+            <span class="time">路线 C · 半天</span>
+            <h3>系统过一遍</h3>
+            <p>16P 全看，但用 1.25–1.5 倍速，只看操作段落。</p>
+            <ol>
+              <li>按 P16→P31 顺序</li>
+              <li>每集只看前 2/3，作业讲解跳过</li>
+              <li>补 Power Query（P35–P42）</li>
+              <li>附录表格当索引反复查</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CH1 ================= -->
+      <section id="ch1">
+        <div class="sec-head">
+          <h2>01 基本操作<small>P16–P19</small></h2>
+          <div class="meta">2h12m · 4P</div>
+        </div>
+        <p class="sec-intro">这一段对你是“重温手感”而不是“学新东西”。真正的价值集中在三处：<b>定位条件、高级替换、分列/合并计算</b>，以及那些平时用鼠标、其实有快捷键的动作。</p>
+
+        <article class="lesson" data-tag="速览" id="p16">
+          <header class="lesson-head">
+            <span class="pnum">P16</span>
+            <h3>1.0 基础、条件格式、快捷键</h3>
+            <span class="dur">38:06</span>
+            <span class="tag tag-skim">速览</span>
+            <label class="done"><input type="checkbox" data-id="p16"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>界面四件套：名称框、编辑栏、工作表标签、状态栏（选中即看求和/计数/平均）</li>
+                <li><b>数据类型</b>：数值 / 文本 / 日期 / 布尔 / 错误值；左对齐是文本、右对齐是数值的直觉判断</li>
+                <li><b>条件格式</b>：突出显示、数据条、色阶、图标集、<code>公式</code>规则（相对引用决定整行变色）</li>
+                <li><b>快捷键</b>：<code>Ctrl+方向键</code> 跳区域边缘、<code>Ctrl+1</code>、<code>F4</code>、<code>Alt+=</code>、<code>Ctrl+Shift+L</code> 等</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>新建/保存/工作表增删</li>
+                <li>字体、边框、合并居中</li>
+                <li>基础条件格式的“大于/小于”菜单操作</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>条件格式的公式规则里，<code>$A2</code>（锁列不锁行）才能整行变色；写成 <code>A2</code> 会变成每个单元格独立判断。<b>【补】</b>规则优先级从上到下，冲突时“停止如果为真”要勾。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>选中整表按 <code>Ctrl+Shift+L</code> 开筛选，再用 <code>Alt+↓</code> 展开筛选菜单——比点鼠标快一倍。</div>
+        </article>
+
+        <article class="lesson" data-tag="速览" id="p17">
+          <header class="lesson-head">
+            <span class="pnum">P17</span>
+            <h3>1.1 填充柄、冻结窗格、数据格式变换</h3>
+            <span class="dur">48:02</span>
+            <span class="tag tag-skim">速览</span>
+            <label class="done"><input type="checkbox" data-id="p17"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li><b>填充柄</b>：拖拽复制 / 序列 / 双击自动填到底；自定义序列可自定义（文件→选项→自定义序列）</li>
+                <li><b>冻结窗格</b>：冻结首行、首列、拆分；选中 B2 再冻结 = 同时锁首行首列</li>
+                <li><b>格式变换</b>：分列（文本转日期/数字）、选择性粘贴（数值/运算/转置）、自定义格式</li>
+                <li><b>自定义格式</b>：<code>0.00</code>、<code>#,##0</code>、<code>0.0,</code>（按千缩放）、<code>yyyy-mm-dd</code>、<code>0%;[红]-0%</code></li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>普通拖拽填充、双击填充</li>
+                <li>冻结首行的菜单操作</li>
+                <li>常规的货币/百分比按钮</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>格式只改“看起来”，不改真实值。<b>【补】</b>逗号缩放只能按千进位（一个逗号 ÷1000），中文「万」建议直接用 <code>=TEXT(A2/10000,"0.0")&amp;"万"</code>；文本型数字用“分列→完成”或乘 1 转换，别靠改格式。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>把一列 <code>2026/10/26</code> 文本用「数据→分列→完成」转成真日期，再看状态栏是否能求和。</div>
+        </article>
+
+        <article class="lesson" data-tag="必看" id="p18">
+          <header class="lesson-head">
+            <span class="pnum">P18</span>
+            <h3>1.2 数据处理：定位、替换、排序、分列、去重、合并计算</h3>
+            <span class="dur">41:08</span>
+            <span class="tag tag-must">必看</span>
+            <label class="done"><input type="checkbox" data-id="p18"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li><b>定位条件</b>（<code>Ctrl+G</code>→定位条件）：空值、常量、公式、可见单元格、行内容差异</li>
+                <li><b>查找替换</b>：通配符 <code>*</code> <code>?</code> <code>~</code>、按格式替换、单元格匹配、批量换行</li>
+                <li><b>排序</b>：多关键字、自定义序列、按颜色/图标；<b>务必整表排序</b></li>
+                <li><b>分列</b>：分隔符 / 固定宽度；可指定每列格式，处理编号前导 0</li>
+                <li><b>删除重复项</b>：按列判定，注意它会真的删行</li>
+                <li><b>合并计算</b>：按位置 / 按分类，多表汇总的轻量方案</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>单列升降序</li>
+                <li>简单查找替换文字</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>只选中一列点排序 → 其他列不跟着动，数据错行。<b>【补】</b>“定位→空值”后按 <code>=↑</code> 再 <code>Ctrl+Enter</code> 可批量补齐空白，比 IF 快。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>选中数据区 <code>Ctrl+G</code>→定位条件→空值→输入 <code>=</code> 再按 <code>Ctrl+Enter</code>，一次性补齐所有空白单元格。</div>
+        </article>
+
+        <article class="lesson" data-tag="可跳" id="p19">
+          <header class="lesson-head">
+            <span class="pnum">P19</span>
+            <h3>1.3 快速填充</h3>
+            <span class="dur">4:44</span>
+            <span class="tag tag-skip">可跳</span>
+            <label class="done"><input type="checkbox" data-id="p19"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li><code>Ctrl+E</code> 按示例识别规律：拆姓名、拼地址、提数字</li>
+                <li>它的本质是“模式推断”，不是公式，结果不可追溯</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>整集 4 分钟，本质就一个快捷键</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>结果会随源数据变化错位，且无法像公式一样下拉复用。<b>【补】</b>需要稳定复现时用 <code>TEXTBEFORE</code>/<code>TEXTAFTER</code> 或分列。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>在“张三-销售部”旁输入“张三”，按 <code>Ctrl+E</code>，再试“销售部”。</div>
+        </article>
+      </section>
+
+      <!-- ================= CH2 ================= -->
+      <section id="ch2">
+        <div class="sec-head">
+          <h2>02 公式与函数<small>P20–P24</small></h2>
+          <div class="meta">3h04m · 5P</div>
+        </div>
+        <p class="sec-intro">这是全章最值钱的部分，也是“学过但细节记不住”的重灾区。重点不是背函数，而是记住<b>每个函数的边界</b>：VLOOKUP 为什么只能往右、SUMIFS 的参数顺序、数组什么时候会溢出。</p>
+
+        <article class="lesson" data-tag="必看" id="p20">
+          <header class="lesson-head">
+            <span class="pnum">P20</span>
+            <h3>2.0 常用公式</h3>
+            <span class="dur">29:02</span>
+            <span class="tag tag-must">必看</span>
+            <label class="done"><input type="checkbox" data-id="p20"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>运算符与优先级；<b>相对 / 绝对 / 混合引用</b>（<code>A1</code> <code>$A$1</code> <code>A$1</code> <code>$A1</code>）</li>
+                <li>聚合：<code>SUM</code> <code>AVERAGE</code> <code>COUNT</code> <code>COUNTA</code> <code>MAX</code> <code>MIN</code></li>
+                <li>条件聚合：<code>SUMIF(S)</code> <code>COUNTIF(S)</code> <code>AVERAGEIF(S)</code> 的参数顺序</li>
+                <li>逻辑：<code>IF</code>、<code>IFERROR</code>；连接：<code>&amp;</code>、<code>TEXT</code></li>
+                <li>错误值含义：<code>#DIV/0!</code> <code>#N/A</code> <code>#VALUE!</code> <code>#REF!</code> <code>#NAME?</code></li>
+                <li>调试：<code>F9</code> 分段求值、“公式求值”逐句看</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>加减乘除、SUM 基础用法</li>
+                <li>IF 单条件判断</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b><code>SUMIFS(求和区, 条件区1, 条件1, …)</code> 求和区永远在最前，和 SUMIF 顺序相反；<code>COUNTIF</code> 只能单条件。<b>【补】</b>整列引用 <code>A:A</code> 会自动跳过标题，但性能差。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>用 <code>F9</code> 选中公式里的一段参数按一下，看它算出什么——这是排查嵌套公式最快的方法。</div>
+        </article>
+
+        <article class="lesson" data-tag="速览" id="p21">
+          <header class="lesson-head">
+            <span class="pnum">P21</span>
+            <h3>2.1 函数1：数学、文本、日期</h3>
+            <span class="dur">28:45</span>
+            <span class="tag tag-skim">速览</span>
+            <label class="done"><input type="checkbox" data-id="p21"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>数学：<code>ROUND</code>/<code>ROUNDUP</code>/<code>ROUNDDOWN</code>、<code>INT</code>、<code>MOD</code>、<code>SUMPRODUCT</code></li>
+                <li>文本：<code>LEFT</code> <code>RIGHT</code> <code>MID</code> <code>LEN</code> <code>FIND</code>/<code>SEARCH</code> <code>SUBSTITUTE</code> <code>TRIM</code> <code>TEXTJOIN</code></li>
+                <li>日期：<code>TODAY</code> <code>DATE</code> <code>YEAR/MONTH/DAY</code> <code>DATEDIF</code> <code>EOMONTH</code> <code>NETWORKDAYS</code></li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>LEFT/RIGHT 基础截取</li>
+                <li>TODAY/NOW 取当前日期</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b><code>FIND</code> 区分大小写且不支持通配符，<code>SEARCH</code> 反过来；<code>DATEDIF</code> 是隐藏函数，没有参数提示。<b>【补】</b>日期本质是序列值，<code>2026/10/26</code> 减 <code>2026/10/1</code> 得 25。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b><code>=DATEDIF(A2,TODAY(),"Y")</code> 算年龄；<code>=EOMONTH(TODAY(),0)</code> 算本月最后一天。</div>
+        </article>
+
+        <article class="lesson" data-tag="必看" id="p22">
+          <header class="lesson-head">
+            <span class="pnum">P22</span>
+            <h3>2.2 函数2：统计、逻辑</h3>
+            <span class="dur">42:24</span>
+            <span class="tag tag-must">必看</span>
+            <label class="done"><input type="checkbox" data-id="p22"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>统计：<code>COUNT</code>/<code>COUNTA</code>/<code>COUNTBLANK</code>、<code>MEDIAN</code>、<code>STDEV.S</code>、<code>QUARTILE</code>、<code>RANK.EQ</code>、<code>LARGE</code>/<code>SMALL</code></li>
+                <li>逻辑：<code>IF</code> 嵌套、<code>IFS</code>、<code>AND</code>/<code>OR</code>、<code>IFERROR</code>/<code>IFNA</code>、<code>SWITCH</code></li>
+                <li>布尔技巧：<code>--(A1&gt;60)</code> 把 TRUE/FALSE 转 1/0，配合 SUMPRODUCT 做多条件计数</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>AVERAGE、MAX/MIN</li>
+                <li>两层 IF 嵌套</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b><code>IFERROR</code> 会吞掉所有错误（包括你不想藏的 #REF!），排查阶段先用 <code>IFNA</code>。<b>【补】</b>IFS 没有默认分支，条件不全时返回 <code>#N/A</code>，末尾记得补 TRUE。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b><code>=SUMPRODUCT(--(B2:B100="华东"),--(C2:C100&gt;1000))</code> 数出华东且金额大于 1000 的行数。</div>
+        </article>
+
+        <article class="lesson" data-tag="可跳" id="p23">
+          <header class="lesson-head">
+            <span class="pnum">P23</span>
+            <h3>2.3 函数3：数组</h3>
+            <span class="dur">38:02</span>
+            <span class="tag tag-skip">可跳</span>
+            <label class="done"><input type="checkbox" data-id="p23"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>数组公式概念、旧式 <code>Ctrl+Shift+Enter</code> 与大括号 <code>{}</code></li>
+                <li>数组常量 <code>{1,2,3}</code>、区域运算、<code>TRANSPOSE</code></li>
+                <li><code>SUMPRODUCT</code> 多条件统计的经典写法</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>如果你用 Excel 365 / 2021：动态数组已经取代了大部分旧写法</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>数组公式整列引用会拖慢文件；一个单元格数组结果溢出到相邻单元格时报 <code>#SPILL!</code>，清空下方区域即可。<b>【补】</b>365 的 <code>FILTER/UNIQUE/SORT</code> 比旧数组公式直观得多，建议直接学新的。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>365 里试 <code>=UNIQUE(B2:B100)</code> 和 <code>=FILTER(A2:C100,C2:C100&gt;1000)</code>，感受溢出行为。</div>
+        </article>
+
+        <article class="lesson" data-tag="必看" id="p24">
+          <header class="lesson-head">
+            <span class="pnum">P24</span>
+            <h3>2.4 函数4：查找与引用</h3>
+            <span class="dur">46:15</span>
+            <span class="tag tag-must">必看</span>
+            <label class="done"><input type="checkbox" data-id="p24"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li><code>VLOOKUP</code>：第四参数 <code>0/FALSE</code> 精确匹配，省略=近似匹配（很多错值来源）</li>
+                <li><code>INDEX</code> + <code>MATCH</code>：可左查、可双向</li>
+                <li><code>XLOOKUP</code>（365/2021）：默认精确、支持反向、可设找不到时的返回值</li>
+                <li><code>LOOKUP</code> 向量式、<code>OFFSET</code>/<code>INDIRECT</code>（易失性函数，慎用）</li>
+                <li>多条件查找：辅助列 或 数组写法</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>VLOOKUP 基础单条件查找</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>VLOOKUP 查找值必须在区域第一列；返回列号写死，插入列后会错位。<b>【补】</b>用 <code>MATCH(表头,表头行,0)</code> 动态算列号，插列也不怕。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>写一个 <code>=INDEX(C:C,MATCH(F2,B:B,0))</code>，实现“从右往左查”。</div>
+        </article>
+      </section>
+
+      <!-- ================= CH3 ================= -->
+      <section id="ch3">
+        <div class="sec-head">
+          <h2>03 可视化<small>P25–P27</small></h2>
+          <div class="meta">1h39m · 3P</div>
+        </div>
+        <p class="sec-intro">这部分讲的是“图表怎么做”，但复习时更该记的是“<b>什么数据配什么图</b>”。操作会忘，选型逻辑不会。两集正课加起来 86 分钟，实际只需要记住后面那张选型表。</p>
+
+        <article class="lesson" data-tag="速览" id="p25">
+          <header class="lesson-head">
+            <span class="pnum">P25</span>
+            <h3>3.0 可视化1：饼图、折线图、条形图、散点图、气泡图</h3>
+            <span class="dur">50:04</span>
+            <span class="tag tag-skim">速览</span>
+            <label class="done"><input type="checkbox" data-id="p25"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>图表四要素：标题、坐标轴、图例、数据标签；能直接标注就别用图例</li>
+                <li>饼图：只适合 ≤5 类、且要表达“占比”；排序后从 12 点方向开始</li>
+                <li>折线图：时间序列；多系列时注意量纲，必要时用次坐标轴</li>
+                <li>条形图：排名和负值更清楚；类别多时横向排</li>
+                <li>散点图：看相关性；气泡图加第三维（大小）</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>插入图表、改图表类型、加标题</li>
+                <li>调整配色和字体</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>饼图类别一多就没法读；纵轴不从 0 开始会夸大差异（柱状图尤其）。<b>【补】</b>做汇报时把“网格线、边框、图例”删掉，数据标签直接放点上，专业度立刻不一样。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>拿一列 12 个月的销售额，插入折线图后删掉网格线和图例，只留数据标签。</div>
+        </article>
+
+        <article class="lesson" data-tag="速览" id="p26">
+          <header class="lesson-head">
+            <span class="pnum">P26</span>
+            <h3>3.1 可视化2：雷达、组合、瀑布、漏斗、直方、盒须</h3>
+            <span class="dur">35:58</span>
+            <span class="tag tag-skim">速览</span>
+            <label class="done"><input type="checkbox" data-id="p26"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>雷达图：多维能力对比，维度 5–8 个，别超过</li>
+                <li>组合图：柱+线，次坐标轴解决量纲差异</li>
+                <li>瀑布图：解释“从 A 到 B 的变化由哪些项构成”</li>
+                <li>漏斗图：转化率；直方图：分布；盒须图：离群值</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>这些图日常汇报用得少，知道“什么时候用”即可</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>瀑布图要先把“汇总列”右键设为“设置为汇总”，否则合计会被当成一个增量叠上去。<b>【补】</b>直方图在 2016+ 是内置图表；更早版本要用“数据分析工具库”。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>用“收入-成本-费用-税”四行做一张瀑布图，看最后能不能落到净利润。</div>
+        </article>
+
+        <article class="lesson" data-tag="可跳" id="p27">
+          <header class="lesson-head">
+            <span class="pnum">P27</span>
+            <h3>3.2 可视化作业讲解</h3>
+            <span class="dur">12:59</span>
+            <span class="tag tag-skip">可跳</span>
+            <label class="done"><input type="checkbox" data-id="p27"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>对前面两集的作业题做点评，主要是图表选型和美化</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>整集可跳；除非你想看“别人常犯的图表错误”</li>
+              </ul>
+              <div class="pitfall"><b>提示：</b>作业讲解类内容的价值在“错误示范”，如果时间紧，直接看附录的图表选型表。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>无。把时间省给透视表。</div>
+        </article>
+      </section>
+
+      <!-- ================= CH4 ================= -->
+      <section id="ch4">
+        <div class="sec-head">
+          <h2>04 数据透视表<small>P28–P31</small></h2>
+          <div class="meta">2h53m · 4P</div>
+        </div>
+        <p class="sec-intro">全章最实用的部分，也是“会用但用不精”的典型。复习重点：<b>源数据规范、值显示方式、切片器联动、GETPIVOTDATA</b>。P30 杜邦分析仪是一个完整的小型仪表盘案例，值得当模板拆。</p>
+
+        <article class="lesson" data-tag="必看" id="p28">
+          <header class="lesson-head">
+            <span class="pnum">P28</span>
+            <h3>4.0 数据透视表：透视表、透视图、切片器</h3>
+            <span class="dur">53:02</span>
+            <span class="tag tag-must">必看</span>
+            <label class="done"><input type="checkbox" data-id="p28"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li><b>源数据规范</b>：一行一条记录、无合并单元格、无空行空列、字段名唯一</li>
+                <li>行/列/值/筛选四区；值字段的汇总方式（求和/计数/平均/最大）</li>
+                <li><b>值显示方式</b>：占总计百分比、列汇总百分比、差异、按某一字段汇总</li>
+                <li>组合：日期按年月季分组、数值按区间分组</li>
+                <li>切片器、日程表、透视图；切片器可“报表连接”控制多个透视表</li>
+                <li>刷新与数据源变更；计算字段 / 计算项</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>拖字段生成透视表</li>
+                <li>简单求和/计数切换</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>源数据加行后透视表不会自动扩，必须刷新；用“表格”（<code>Ctrl+T</code>）做源可以自动扩展。<b>【补】</b>“值显示方式→占总计百分比”比手写除法稳，切片器一变它跟着变。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>把源区域 <code>Ctrl+T</code> 转成表格，再插透视表，然后新增一行数据点刷新，看是否自动纳入。</div>
+        </article>
+
+        <article class="lesson" data-tag="必看" id="p29">
+          <header class="lesson-head">
+            <span class="pnum">P29</span>
+            <h3>4.1 交互报表的制作、GETPIVOTDATA</h3>
+            <span class="dur">17:32</span>
+            <span class="tag tag-must">必看</span>
+            <label class="done"><input type="checkbox" data-id="p29"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li><code>GETPIVOTDATA(数据字段, 透视表, [字段1, 项目1], …)</code> 从透视表里精确取值</li>
+                <li>默认点单元格自动生成公式，可在选项里关掉</li>
+                <li>用它把透视表结果引到固定报表区，切片器一变、引用跟着变</li>
+                <li>切片器 + 图表 + 固定版式 = 轻量仪表盘</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>切片器插入与美化</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>GETPIVOTDATA 的字段名必须和透视表里完全一致，改了字段名就 <code>#REF!</code>。<b>【补】</b>它比直接 <code>=B5</code> 稳，因为透视表布局变了引用仍能找到。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>在透视表旁输入 <code>=</code> 然后点透视表里的销售额，看自动生成的 GETPIVOTDATA 长什么样。</div>
+        </article>
+
+        <article class="lesson" data-tag="必看" id="p30">
+          <header class="lesson-head">
+            <span class="pnum">P30</span>
+            <h3>4.2 杜邦分析仪</h3>
+            <span class="dur">44:33</span>
+            <span class="tag tag-must">必看</span>
+            <label class="done"><input type="checkbox" data-id="p30"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>杜邦恒等式：<code>ROE = 净利率 × 总资产周转率 × 权益乘数</code></li>
+                <li>用透视表取数 + 切片器切换期间/部门 + 图表呈现三层拆解</li>
+                <li>下拉选择（数据验证）+ <code>INDEX/MATCH</code> 或透视表筛选实现联动</li>
+                <li>这是“把分析框架做成可交互工具”的完整示范</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>杜邦公式本身（财务常识）</li>
+              </ul>
+              <div class="pitfall"><b>易错点：</b>三层指标的口径要统一（净利润/营收、营收/总资产、总资产/净资产），否则乘回去对不上。<b>【补】</b>这套结构可以平移到任何“结果 = A × B × C”的拆解，不只财务。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>用你手头任意一份带日期和金额的数据，做一个“月份切片器 + 三个指标卡”的迷你版。</div>
+        </article>
+
+        <article class="lesson" data-tag="可跳" id="p31">
+          <header class="lesson-head">
+            <span class="pnum">P31</span>
+            <h3>4.3 透视表大作业讲解</h3>
+            <span class="dur">57:36</span>
+            <span class="tag tag-skip">可跳</span>
+            <label class="done"><input type="checkbox" data-id="p31"><span>已复习</span></label>
+          </header>
+          <div class="lesson-body">
+            <div>
+              <h4>核心内容</h4>
+              <ul>
+                <li>综合大作业：从原始数据到透视表报表再到图表</li>
+                <li>讲解思路：先定分析问题，再选字段，最后排版式</li>
+              </ul>
+            </div>
+            <div>
+              <h4>你会了可快速跳过</h4>
+              <ul class="skip">
+                <li>整集可跳；如果要做作品集，可以 1.5 倍速看一遍流程</li>
+              </ul>
+              <div class="pitfall"><b>提示：</b>作业讲解的价值在“别人怎么拆需求”，不在操作本身。</div>
+            </div>
+          </div>
+          <div class="try"><b>30 秒练：</b>无。把 P28–P30 的练手题做完就够了。</div>
+        </article>
+      </section>
+
+      <!-- ================= QUICK ================= -->
+      <section id="quick">
+        <div class="sec-head">
+          <h2>快捷键速查<small>按使用频率排序</small></h2>
+          <div class="meta">Windows 版</div>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>快捷键</th><th>作用</th><th>场景</th></tr></thead>
+            <tbody>
+              <tr><td><code>Ctrl+方向键</code></td><td>跳到数据区域边缘</td><td>几万行里快速到头</td></tr>
+              <tr><td><code>Ctrl+Shift+方向键</code></td><td>选中到区域边缘</td><td>快速选中一列数据</td></tr>
+              <tr><td><code>Ctrl+Home / End</code></td><td>回到 A1 / 到数据末尾</td><td>大表定位</td></tr>
+              <tr><td><code>F2</code></td><td>编辑当前单元格</td><td>改公式不用双击</td></tr>
+              <tr><td><code>F4</code></td><td>切换绝对引用 / 重复上步操作</td><td>写公式时锁引用</td></tr>
+              <tr><td><code>Ctrl+1</code></td><td>设置单元格格式</td><td>改数字格式</td></tr>
+              <tr><td><code>Ctrl+Shift+L</code></td><td>开/关筛选</td><td>随时筛</td></tr>
+              <tr><td><code>Ctrl+T</code></td><td>创建表格</td><td>让透视表源自动扩展</td></tr>
+              <tr><td><code>Ctrl+E</code></td><td>快速填充</td><td>拆列、拼串</td></tr>
+              <tr><td><code>Alt+=</code></td><td>自动求和</td><td>一秒出合计</td></tr>
+              <tr><td><code>Ctrl+Enter</code></td><td>批量填充选中区域</td><td>配合定位空值</td></tr>
+              <tr><td><code>Ctrl+D / R</code></td><td>向下 / 向右填充</td><td>复制公式</td></tr>
+              <tr><td><code>Ctrl+;</code></td><td>插入当前日期</td><td>记录时间</td></tr>
+              <tr><td><code>Alt+Enter</code></td><td>单元格内换行</td><td>长文本排版</td></tr>
+              <tr><td><code>Ctrl+G / F5</code></td><td>定位</td><td>选空值、可见单元格</td></tr>
+              <tr><td><code>Ctrl+`</code></td><td>显示/隐藏公式</td><td>检查整表公式</td></tr>
+              <tr><td><code>F9</code></td><td>计算选中片段</td><td>调试嵌套公式</td></tr>
+              <tr><td><code>Alt+F1</code></td><td>用当前区域快速建图</td><td>临时看趋势</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= FUNC ================= -->
+      <section id="func">
+        <div class="sec-head">
+          <h2>函数速查<small>只列这章出现 + 常用的</small></h2>
+          <div class="meta">语法 · 用途 · 坑</div>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>函数</th><th>语法要点</th><th>典型用途</th></tr></thead>
+            <tbody>
+              <tr><td>SUMIFS</td><td>求和区在最前，条件成对出现</td><td>多条件求和</td></tr>
+              <tr><td>COUNTIFS</td><td>条件区/条件成对</td><td>多条件计数</td></tr>
+              <tr><td>SUMPRODUCT</td><td>数组相乘再求和；<code>--</code> 转 0/1</td><td>多条件、加权</td></tr>
+              <tr><td>IF / IFS</td><td>IFS 无默认分支，末尾补 TRUE</td><td>分档、评级</td></tr>
+              <tr><td>IFERROR / IFNA</td><td>IFNA 只接 #N/A</td><td>查找失败兜底</td></tr>
+              <tr><td>VLOOKUP</td><td>第 4 参数 0=精确；查找列必须在首列</td><td>左表右查</td></tr>
+              <tr><td>INDEX+MATCH</td><td>MATCH 返回位置，INDEX 取值</td><td>反向/双向查找</td></tr>
+              <tr><td>XLOOKUP</td><td>默认精确，可设未找到值</td><td>替代 VLOOKUP（365）</td></tr>
+              <tr><td>TEXT</td><td>第二参数是格式串，如 <code>"yyyy-mm"</code></td><td>拼接、转文本</td></tr>
+              <tr><td>TEXTJOIN</td><td>第一参数分隔符，第二参数忽略空</td><td>多单元格合并</td></tr>
+              <tr><td>FIND / SEARCH</td><td>FIND 区分大小写，SEARCH 支持通配符</td><td>定位子串</td></tr>
+              <tr><td>SUBSTITUTE</td><td>可指定替换第几次出现</td><td>清洗脏数据</td></tr>
+              <tr><td>TRIM</td><td>只去首尾空格和多余单空格</td><td>清洗文本</td></tr>
+              <tr><td>ROUND 系</td><td>ROUND 四舍五入、ROUNDUP/DOWN 定向</td><td>金额取整</td></tr>
+              <tr><td>DATEDIF</td><td>单位 "Y"/"M"/"D"/"YM"/"MD"</td><td>工龄、年龄</td></tr>
+              <tr><td>EOMONTH</td><td>月末日期，第二参数偏移月数</td><td>月度报表</td></tr>
+              <tr><td>NETWORKDAYS</td><td>可传节假日区域</td><td>工作日计算</td></tr>
+              <tr><td>RANK.EQ</td><td>第三参数 0 降序 / 1 升序</td><td>排名</td></tr>
+              <tr><td>LARGE / SMALL</td><td>第 k 大/小</td><td>取 Top N</td></tr>
+              <tr><td>STDEV.S</td><td>样本标准差</td><td>波动性</td></tr>
+              <tr><td>QUARTILE</td><td>四分位，配合盒须图</td><td>分布分析</td></tr>
+              <tr><td>FILTER / UNIQUE / SORT</td><td>动态数组，结果自动溢出</td><td>筛选去重排序（365）</td></tr>
+              <tr><td>GETPIVOTDATA</td><td>字段名需与透视表一致</td><td>透视表取数</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= CHART ================= -->
+      <section id="chart">
+        <div class="sec-head">
+          <h2>图表选型<small>先问“我要表达什么”</small></h2>
+          <div class="meta">选型错了，美化救不回来</div>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>你想表达</th><th>用这个</th><th>别用</th></tr></thead>
+            <tbody>
+              <tr><td>占比 / 构成</td><td>饼图（≤5 类）、堆叠柱</td><td>类别多的饼图、3D 饼图</td></tr>
+              <tr><td>随时间变化</td><td>折线图、面积图</td><td>把时间当类别的柱状图</td></tr>
+              <tr><td>排名 / 对比</td><td>条形图（横向）、柱状图</td><td>雷达图</td></tr>
+              <tr><td>两个变量的关系</td><td>散点图、气泡图</td><td>双轴折线</td></tr>
+              <tr><td>转化/流失</td><td>漏斗图</td><td>饼图</td></tr>
+              <tr><td>增减构成（从 A 到 B）</td><td>瀑布图</td><td>堆叠柱</td></tr>
+              <tr><td>分布 / 离群值</td><td>直方图、盒须图</td><td>平均值单点</td></tr>
+              <tr><td>多维度评分</td><td>雷达图（5–8 维）</td><td>多维柱状图</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= PITFALL ================= -->
+      <section id="pit">
+        <div class="sec-head">
+          <h2>十个高频坑<small>复习时重点看这些</small></h2>
+          <div class="meta">按踩坑概率排序</div>
+        </div>
+        <div class="grid2">
+          <div class="callout">
+            <h3>数据层</h3>
+            <ol>
+              <li><b>文本型数字</b>：左对齐、绿色三角，SUM 结果为 0</li>
+              <li><b>日期其实是数字</b>：改格式才显示成日期</li>
+              <li><b>合并单元格</b>：排序、透视、筛选全出问题</li>
+              <li><b>浮点误差</b>：<code>0.1+0.2</code> 不等于 0.3，比较用 <code>ROUND</code></li>
+              <li><b>隐藏行被计入</b>：用 <code>SUBTOTAL(109,…)</code> 而非 SUM</li>
+            </ol>
+          </div>
+          <div class="callout">
+            <h3>公式与表</h3>
+            <ol start="6">
+              <li><b>VLOOKUP 省略第 4 参数</b>：变近似匹配，返回错值</li>
+              <li><b>引用没锁</b>：下拉后区域整体偏移</li>
+              <li><b>透视表不刷新</b>：源数据变了结果没变</li>
+              <li><b>排序只选一列</b>：其他列不跟随，数据错行</li>
+              <li><b>分列吃掉前导 0</b>：编号 001 变 1，需指定文本格式</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz">
+        <div class="sec-head">
+          <h2>自测 10 题<small>点开看答案</small></h2>
+          <div class="meta">能答对 8 题，这章就不用再看了</div>
+        </div>
+        <div class="quiz">
+          <details><summary>1. VLOOKUP 的第 4 个参数省略会怎样？</summary><div class="ans">变成近似匹配（TRUE），要求首列升序，否则返回错误或错值。做精确查找必须写 <code>0</code> 或 <code>FALSE</code>。</div></details>
+          <details><summary>2. 怎么让透视表在源数据新增行后自动纳入？</summary><div class="ans">先把源区域 <code>Ctrl+T</code> 转成“表格”，再用表格做透视表源。表格会自动扩展，透视表刷新即可包含新行。</div></details>
+          <details><summary>3. SUMIFS 和 SUMIF 的参数顺序有什么不同？</summary><div class="ans">SUMIF 是 <code>(条件区, 条件, 求和区)</code>；SUMIFS 是 <code>(求和区, 条件区1, 条件1, …)</code>。求和区位置正好相反，混用是常见错误。</div></details>
+          <details><summary>4. 一列数字左对齐、求和为 0，怎么批量转成数值？</summary><div class="ans">选中列 →「数据→分列」→ 直接点完成；或选择性粘贴“乘 1”。改单元格格式没用，那只是显示。</div></details>
+          <details><summary>5. 条件格式里要让整行变色，公式为什么写 <code>$A2</code>？</summary><div class="ans"><code>$</code> 锁列不锁行：整行判断都看 A 列，但行号随每一行变化。写 <code>A2</code> 会按每个单元格自己的位置判断。</div></details>
+          <details><summary>6. GETPIVOTDATA 比直接引用透视表单元格好在哪？</summary><div class="ans">透视表布局变化（增删字段、换顺序）后，直接引用会指错格子，GETPIVOTDATA 按字段名+项目名定位，仍能取到正确值。</div></details>
+          <details><summary>7. <code>Ctrl+E</code> 快速填充有什么局限？</summary><div class="ans">它是一次性的模式推断，不是公式：源数据变化不会自动更新，结果无法下拉复用，复杂规律会猜错。需要稳定复现就用函数或分列。</div></details>
+          <details><summary>8. 什么情况下不该用饼图？</summary><div class="ans">类别超过 5–6 个、需要比较相近数值、或要表达随时间变化时。人眼对角度不敏感，多类别饼图几乎读不出差异。</div></details>
+          <details><summary>9. <code>DATEDIF</code> 的单位 <code>"YM"</code> 是什么意思？</summary><div class="ans">忽略年，只算剩余的整月数。常和 <code>"Y"</code>、<code>"MD"</code> 组合成“X 年 Y 个月 Z 天”。</div></details>
+          <details><summary>10. 杜邦分析的三因子是什么？</summary><div class="ans"><code>ROE = 净利率 × 总资产周转率 × 权益乘数</code>，分别对应盈利能力、运营效率、财务杠杆。三者相乘必须回到 ROE，口径要统一。</div></details>
+        </div>
+      </section>
+
+      <footer>
+        <div>页面依据 B 站《【2026最新版】逼自己一个月成为数据分析师…》BV1ASoQBcESB 第02章（P16–P31）的分P标题、时长整理，并结合 Excel 数据分析通用知识补充。课程讲解内容以视频为准，本页为复习提纲，不替代原课。</div>
+        <div style="margin-top:6px">生成于 2026-10-26 · 单文件离线可用 · 勾选进度保存在本机浏览器。</div>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var PDF = /[?&]pdf\b/.test(location.search);
+  if (PDF) {
+    Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){ d.open = true; });
+  }
+
+  var KEY = 'excel-review-progress-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.done input'));
+  var bar = document.getElementById('pbar');
+  var count = document.getElementById('pcount');
+
+  function load(){
+    try{
+      var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+      boxes.forEach(function(b){ b.checked = saved.indexOf(b.dataset.id) !== -1; });
+    }catch(e){}
+  }
+  function save(){
+    var ids = boxes.filter(function(b){return b.checked;}).map(function(b){return b.dataset.id;});
+    try{ localStorage.setItem(KEY, JSON.stringify(ids)); }catch(e){}
+  }
+  function render(){
+    var done = boxes.filter(function(b){return b.checked;}).length;
+    count.textContent = done;
+    bar.style.width = (done / boxes.length * 100) + '%';
+  }
+
+  load(); render();
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){ save(); render(); });
+  });
+  document.getElementById('preset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    save(); render();
+  });
+
+  // TOC active state
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, {rootMargin:'-15% 0px -70% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
